@@ -17,10 +17,10 @@ RUN python3 -m venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH
 
 WORKDIR /app
+# Big, rarely-changing layers first so code changes rebuild in seconds
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/xpu
 COPY pyproject.toml README.md ./
-COPY src ./src
-RUN pip install --no-cache-dir -e . \
- && pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/xpu
+RUN mkdir -p src/tradeai && touch src/tradeai/__init__.py && pip install --no-cache-dir -e .
 COPY . .
 
 # Schedule (New York time): day replay 9:30, nightly retrain 17:00, Agent 2 Saturday 08:00

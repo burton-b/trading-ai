@@ -1,10 +1,10 @@
 .env
 *.env
 !config/.env.example
-data/
-models/
-logs/
-reports/
+/data/
+/models/
+/logs/
+/reports/
 __pycache__/
 *.pyc
 .pytest_cache/
