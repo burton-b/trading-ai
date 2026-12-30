@@ -19,6 +19,8 @@ ENV PATH=/opt/venv/bin:$PATH
 WORKDIR /app
 # Big, rarely-changing layers first so code changes rebuild in seconds
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/xpu
+# LightGBM needs the OpenMP runtime
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml README.md ./
 RUN mkdir -p src/tradeai && touch src/tradeai/__init__.py && pip install --no-cache-dir -e .
 COPY . .
