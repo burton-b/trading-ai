@@ -81,6 +81,19 @@ python jobs/backfill.py --start 2018-01-01 --end 2018-03-31
 python dashboard/app.py
 ```
 
+## Running it on a TrueNAS server
+
+1. Make a dataset, e.g. `Apps/trading`, with folders `data/` and `secrets/`.
+2. Create the key file outside the repo, readable by root only:
+   ```bash
+   install -d -m 700 /mnt/POOL/Apps/trading/secrets
+   install -m 600 config/.env.example /mnt/POOL/Apps/trading/secrets/alpaca.env
+   nano /mnt/POOL/Apps/trading/secrets/alpaca.env   # paste your Alpaca keys here
+   ```
+3. Apps > Custom App > Install via YAML with `docker/compose.yaml` (set `POOL`).
+
+Keys never go in the repo: `.env` and `*.env` are gitignored, and the container reads them from the server file at start.
+
 ## Schedule on the server (New York time)
 
 | When | Job |

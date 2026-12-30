@@ -1,17 +1,24 @@
-# Runs as a TrueNAS custom app (Apps > Discover > Custom App > Install via YAML).
-# Change the host path to the dataset you made for it.
+# TrueNAS custom app: Apps > Discover Apps > Custom App > Install via YAML, paste this,
+# then replace POOL with the pool that holds your Apps/trading dataset.
+#
+# Secrets: the Alpaca keys live in a file on the server, OUTSIDE this repo:
+#   /mnt/POOL/Apps/trading/secrets/alpaca.env   (owner root, mode 600)
+# It is never committed, never inside the image, and not shared over SMB.
 services:
   tradeai:
     build:
-      context: ..
+      # Docker builds straight from the public GitHub repo, so nothing has to be copied to the server.
+      context: https://github.com/burton-b/trading-ai.git#main
       dockerfile: docker/Dockerfile
+    image: tradeai:latest
     container_name: tradeai
     restart: unless-stopped
-    env_file: ../.env
+    env_file:
+      - /mnt/POOL/Apps/trading/secrets/alpaca.env
     environment:
       TRADEAI_DATA: /data
       TZ: America/New_York
     devices:
       - /dev/dri:/dev/dri
     volumes:
-      - /mnt/POOL/Apps/trading:/data
+      - /mnt/POOL/Apps/trading/data:/data
