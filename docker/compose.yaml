@@ -1,0 +1,17 @@
+# Runs as a TrueNAS custom app (Apps > Discover > Custom App > Install via YAML).
+# Change the host path to the dataset you made for it.
+services:
+  tradeai:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: tradeai
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      TRADEAI_DATA: /data
+      TZ: America/New_York
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /mnt/POOL/Apps/trading:/data

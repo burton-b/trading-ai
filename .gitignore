@@ -1,0 +1,12 @@
+.env
+*.env
+!config/.env.example
+data/
+models/
+logs/
+reports/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/

@@ -1,0 +1,6 @@
+SHELL=/bin/bash
+TZ=America/New_York
+30 9 * * 1-5  root cd /app && python jobs/day_session.py >> /data/logs/cron.log 2>&1
+30 16 * * 1-5 root cd /app && python jobs/nightly.py >> /data/logs/cron.log 2>&1
+45 17 * * 1-5 root cd /app && python dashboard/app.py >> /data/logs/cron.log 2>&1
+0 8 * * 6     root cd /app && python jobs/weekly_agent2.py >> /data/logs/cron.log 2>&1

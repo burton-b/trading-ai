@@ -1,0 +1,31 @@
+# Everything tunable lives here. Paths are relative to TRADEAI_DATA (env var), default ./data
+symbols: [SPY]
+
+data:
+  minute_start: "2016-01-01"      # Alpaca free plan minute history starts here
+  daily_index: "^GSPC"            # yfinance symbol for Agent 2's long history
+  daily_start: "1950-01-01"
+  bar_minutes: 1
+
+costs:
+  spread_bps: 1.0                 # half-spread paid on every fill, in basis points
+  slippage_bps: 0.5
+  commission_per_share: 0.0
+
+agent1:
+  retrain_window_days: 378        # about 18 months of trading days
+  holdout_days: 20                # recent days held out to score challenger vs champion
+  embargo_days: 2                 # gap between train and holdout so labels can't leak
+  horizon_bars: 15                # predict the return over the next 15 minutes
+  long_threshold: 0.55            # probability needed to go long
+  short_threshold: 0.45           # probability below which it goes short
+  allow_short: true
+  max_position: 1.0               # fraction of equity
+
+agent2:
+  best_year: 2021                 # Stage A pair (picked Dec 2026)
+  worst_year: 2022
+  n_regimes: 3
+
+lockbox:
+  test_start: "2026-01-01"        # locked final test set: do not train or tune on anything after this
