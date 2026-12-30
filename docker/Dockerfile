@@ -27,4 +27,4 @@ COPY . .
 COPY docker/crontab /etc/cron.d/tradeai
 RUN chmod 0644 /etc/cron.d/tradeai
 
-CMD ["sh", "-c", "printenv | grep -E '^(ALPACA|TRADEAI|TZ|PATH)' > /etc/environment && cron -f"]
+CMD ["sh", "-c", "mkdir -p /data/logs && printenv | grep -E '^(ALPACA|TRADEAI|TZ|PATH)' > /etc/environment && chmod 600 /etc/environment && cron -f"]
