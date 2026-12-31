@@ -94,14 +94,21 @@ python dashboard/app.py
 
 Keys never go in the repo: `.env` and `*.env` are gitignored, and the container reads them from the server file at start.
 
+## Self-improvement loop
+
+`python -m tradeai.auto.improve` tunes Agent 1 on its own. Each round it tries one change at a time (hold time, confidence thresholds, shorting on/off, fee-aware labels, prediction horizon, trading hours, training window, model size), scores it walk-forward on the validation window (Mar 2022 to Dec 2024), and keeps it only if it beats the current version by a clear margin. Knobs that helped before are tried first next round. 2025 is a confirm window that's logged but never used to decide, and 2026 stays locked.
+
+Every trial goes to `reports/fixes.csv` (one row per change: before/after return after and before fees, trades and fees per day, max drawdown, Sharpe, SPY hold on the same days, deflated Sharpe). Kept changes also go to `reports/FIXES.md`. `reports/MILESTONE.txt` appears when a version beats holding SPY after fees on both validation and confirm, with a deflated Sharpe above 0.95.
+
 ## Schedule on the server (New York time)
 
 | When | Job |
 |---|---|
-| Weekdays 9:30 | `day_session.py`: replay the next day with the champion |
-| Weekdays 16:30 | `nightly.py`: pull new bars, retrain challenger, swap or keep |
-| Weekdays 17:45 | `dashboard/app.py` |
+| Weekdays 16:30 | pull the newest SPY bars |
+| Every night 18:00 | `tradeai.auto.improve` (up to 10 hours) |
 | Saturday 8:00 | `weekly_agent2.py` |
+
+The day-by-day replay jobs (`day_session.py`, `nightly.py`) are paused while 2026 is the locked test year.
 
 ## Build order
 
